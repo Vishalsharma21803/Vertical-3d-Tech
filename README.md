@@ -2,7 +2,33 @@
 
 An interactive, embeddable **2D/3D Product Configurator** built with **React, TypeScript, Three.js (`@react-three/fiber` + `@react-three/drei`), Zustand, Zod, and jsPDF**.
 
-Supports all three canopy tent GLB models (`5' × 5'`, `6.5' × 6.5'`, and `8' × 8'`), real-time 2D ↔ 3D UV texture synchronization, Pantone/Hex color matching, dynamic API-driven pricing, Shopify cart & iframe integration, and 2-page production PDF summaries.
+Supports all three canopy tent GLB models (`5' × 5'`, `6.5' × 6.5'`, and `8' × 8'`), real-time 2D ↔ 3D UV texture synchronization, Pantone/Hex color matching, dynamic API-driven pricing, Shopify cart & iframe integration, and multi-page production PDF summaries.
+
+---
+
+## Live Demo & Reviewer Guide
+
+| Page | Live URL | What to Explore |
+| --- | --- | --- |
+| **Interactive 2D/3D Studio (Default)** | [https://vertical-3d-tech.vercel.app/](https://vertical-3d-tech.vercel.app/) | Full standalone configurator: `3D Preview \| 2D Editor` switcher, `Options`, `Uploads`, `Text`, `Background` (Pantone/Hex), resizable PiP 3D preview, live dynamic quote, JSON import/export, Production PDF, and Shopify Cart payload modal. |
+| **Shopify Storefront Demo (Apex Displays)** | [https://vertical-3d-tech.vercel.app/shopify-demo](https://vertical-3d-tech.vercel.app/shopify-demo) | Full e-commerce PDP experience (also accessible via the **Storefront** button in the top bar): click any Tent Size, Frame Kit, LED Light-Up Frame, Side Walls, or Half Walls to see the live 3D gallery and dynamic price react immediately, then click **3D Preview \| Customize Your Tent** to launch the configurator inside an `<iframe>` modal and save back to cart via `postMessage`. |
+| **External Website Iframe Embed** | [https://vertical-3d-tech.vercel.app/embed-demo.html](https://vertical-3d-tech.vercel.app/embed-demo.html) | Minimal third-party HTML page demonstrating embedding the configurator with a single `<iframe>` tag and inspecting live `TENT_*` `postMessage` events. |
+| **Deep-Linked 3D Variant Example** | [https://vertical-3d-tech.vercel.app/?size=8x8&mode=3d&sideWalls=1_double&qty=5](https://vertical-3d-tech.vercel.app/?size=8x8&mode=3d&sideWalls=1_double&qty=5) | Opens directly on the `8' × 8'` GLB in 3D mode with a double-sided back wall and 5-unit volume discount pre-applied (all URL parameters are strictly Zod-validated). |
+
+### Suggested 2-Minute Evaluation Walkthrough
+
+1. **2D ↔ 3D Real-Time Sync (`/`):**
+   - Open **Background**, select `Front Valance`, pick a swatch or enter a Pantone code (e.g., `185 C`), and watch both the 2D UV canvas and the top-right PiP 3D tent update instantaneously.
+   - Open **Text**, click **Add New Text**, choose a font/size/color, drag/resize/rotate on the 2D canvas, and open **Uploads** to upload your own logo (or click **Insert Sample Vector Logo**).
+   - Switch to **3D Preview** in the top bar to orbit freely, test camera presets (`Front`, `Back`, `Left`, `Right`, `Top`), click directly on any 3D canopy panel to select it, and switch tent sizes (`5' × 5'`, `6.5' × 6.5'`, `8' × 8'`) in **Options**.
+2. **Dynamic Pricing & Production PDF (`/`):**
+   - Toggle Frame Kits, Side Walls, Half Walls (note mutual exclusion when `3 Full Walls` is selected), Quantity (`3+` / `5+` / `10+` volume discounts), or `24h Rush` in **Options** to inspect the live itemized quote breakdown from `PricingService`.
+   - Click **PDF** in the top bar to download a production-ready multi-page summary containing specs, pricing, 4-angle 3D snapshots, Pantone schedule, layer manifest, and flat 2D UV proof.
+   - Click **Save & Cart** to inspect the generated `Design ID`, 4 captured 3D views, Shopify `/cart/add.js` payload, Shopify Draft Order line item, and copyable iframe embed snippet.
+3. **Shopify Storefront & Iframe Integration (`/shopify-demo`):**
+   - Click **Storefront** in the top bar (or open `/shopify-demo`).
+   - Test switching Size, `Canopy Only`, `Light-Up Frame`, `1 Back Wall` (Single vs. Double-Sided), `3 Full Walls`, and `2 Half Walls` — observe the live 3D gallery and price update on every click.
+   - Click **3D Preview \| Customize Your Tent** (opens the configurator in 3D inside an `<iframe>`), make an edit, and click **Save & Exit** to see the `postMessage` return flow, 4-angle preview card, PDF export, and Shopping Cart payload.
 
 ---
 
@@ -70,8 +96,8 @@ npm run build      # Production build (dist/)
 
 ### Routes & Embed Parameters
 
-- `/` — Standalone 2D/3D Configurator Studio
-- `/shopify-demo` — Interactive Shopify Storefront PDP with live iframe modal & cart inspector
-- `/embed-demo.html` — Minimal external HTML page embedding the configurator via `<iframe>`
-- Query parameters supported (validated via Zod):
-  `?embed=true&size=5x5|6.5x6.5|8x8&frame=standard_frame|canopy_only|light_up_frame&sideWalls=none|1_single|1_double|3_single|3_double&halfWalls=none|set2_single|set2_double&qty=1..100&mode=2d|3d&parent_origin=https://...`
+- `https://vertical-3d-tech.vercel.app/` — Standalone 2D/3D Configurator Studio (default entry point & iframe target)
+- `https://vertical-3d-tech.vercel.app/shopify-demo` — Interactive Apex Displays Shopify Storefront PDP with live reactive 3D gallery, iframe modal & cart inspector
+- `https://vertical-3d-tech.vercel.app/embed-demo.html` — Minimal external HTML page embedding the configurator via `<iframe>`
+- Query parameters supported (strictly validated via Zod in `src/schemas/urlParams.schema.ts`):
+  `?embed=true&size=5x5|6.5x6.5|8x8&frame=standard_frame|canopy_only|light_up_frame&sideWalls=none|1_single|1_double|3_single|3_double&halfWalls=none|set2_single|set2_double&qty=1..100&rush=true|false&mode=2d|3d&parent_origin=https://...`
