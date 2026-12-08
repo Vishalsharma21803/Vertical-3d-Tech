@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-bg-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-selection);
+    outline-offset: 2px;
+  }
+}
+
+.studio-grid-bg {
+  background-color: var(--color-bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--color-bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-bg-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.studio-panel {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-panel);
+}
+
+.studio-floating {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-floating);
+}
+
+.strikethrough-option {
+  position: relative;
+  opacity: 0.48;
+  background-image: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 1px),
+    var(--color-border-strong) 50%,
+    transparent calc(50% + 1px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

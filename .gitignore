@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo
+.env
+.env.*
+*.log
+.DS_Store
+
+# Confidentiality: exclude assessment instructions, original zip, and raw unoptimized assets
+Instruction & reference link (1).pdf
+Tent_glb (1).zip
+assets-original/

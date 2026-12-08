@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>External Website Iframe Embed Example — Canopy Tent Configurator</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f4f4f5;
+        color: #18181b;
+      }
+      header {
+        background: #18181b;
+        color: #fafafa;
+        padding: 14px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      main {
+        max-width: 1240px;
+        margin: 24px auto;
+        padding: 0 20px;
+        display: grid;
+        gap: 16px;
+      }
+      iframe {
+        width: 100%;
+        height: 760px;
+        border: 1px solid rgba(24, 24, 27, 0.14);
+        border-radius: 14px;
+        background: #ffffff;
+      }
+      pre {
+        background: #18181b;
+        color: #e4e4e7;
+        padding: 16px;
+        border-radius: 10px;
+        font-size: 12px;
+        overflow-x: auto;
+        max-height: 260px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>External Host Page — Iframe Embed Verification</strong>
+      <span id="price-badge">Waiting for configurator...</span>
+    </header>
+    <main>
+      <iframe
+        id="configurator-frame"
+        src="/?embed=true&size=6.5x6.5"
+        title="Embedded Canopy Tent Configurator"
+      ></iframe>
+      <section>
+        <h3>Received <code>postMessage</code> Events from Configurator</h3>
+        <pre id="event-log">Interact with the configurator above or click "Save & Exit" to inspect live postMessage payloads...</pre>
+      </section>
+    </main>
+    <script>
+      const iframe = document.getElementById('configurator-frame');
+      iframe.src = '/?embed=true&size=6.5x6.5&parent_origin=' + encodeURIComponent(window.location.origin);
+
+      const logEl = document.getElementById('event-log');
+      const priceBadge = document.getElementById('price-badge');
+      const events = [];
+
+      window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin) return;
+        if (!event.data || typeof event.data.type !== 'string') return;
+        if (!event.data.type.startsWith('TENT_')) return;
+
+        if (event.data.type === 'TENT_PRICE_UPDATED') {
+          priceBadge.textContent = 'Live Quote: $' + Number(event.data.totalPrice).toFixed(2);
+        }
+
+        const sanitized = {
+          ...event.data,
+          previews: event.data.previews ? '[4x 3D PNG + 2D Print/UV Data URLs]' : undefined,
+        };
+        events.unshift({ at: new Date().toLocaleTimeString(), payload: sanitized });
+        logEl.textContent = JSON.stringify(events.slice(0, 6), null, 2);
+      });
+    </script>
+  </body>
+</html>
